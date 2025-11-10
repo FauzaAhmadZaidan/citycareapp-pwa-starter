@@ -5,7 +5,7 @@ import { NetworkFirst, CacheFirst, StaleWhileRevalidate } from 'workbox-strategi
 import { BASE_URL } from './config';
 
 // Do precaching
-const manifest =self.__WB_MANIFEST;
+
 precacheAndRoute(self.__WB_MANIFEST);
 
 // Runtime caching
