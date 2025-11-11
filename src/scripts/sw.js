@@ -5,6 +5,7 @@ import { NetworkFirst, CacheFirst, StaleWhileRevalidate } from 'workbox-strategi
 import { BASE_URL } from './config';
 
 // Do precaching
+
 precacheAndRoute(self.__WB_MANIFEST);
 
 // Runtime caching
@@ -16,6 +17,7 @@ registerRoute(
     cacheName: 'google-fonts',
   }),
 );
+
 registerRoute(
   ({ url }) => {
     return url.origin === 'https://cdnjs.cloudflare.com' || url.origin.includes('fontawesome');
@@ -24,6 +26,7 @@ registerRoute(
     cacheName: 'fontawesome',
   }),
 );
+
 registerRoute(
   ({ url }) => {
     return url.origin === 'https://ui-avatars.com';
@@ -37,6 +40,7 @@ registerRoute(
     ],
   }),
 );
+
 registerRoute(
   ({ request, url }) => {
     const baseUrl = new URL(BASE_URL);
@@ -46,6 +50,7 @@ registerRoute(
     cacheName: 'citycare-api',
   }),
 );
+
 registerRoute(
   ({ request, url }) => {
     const baseUrl = new URL(BASE_URL);
